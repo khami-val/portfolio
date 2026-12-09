@@ -1,3 +1,4 @@
+import type { L } from './i18n'
 import rGr0 from './assets/r_gr0.jpg'
 import rGr1 from './assets/r_gr1.jpg'
 import rGr3 from './assets/r_gr3.jpg'
@@ -21,34 +22,46 @@ import mkOksanaM from './assets/mk_oksana_m.webp'
 
 /* Hero ring: fresh screens of the client sites + product demos */
 export const marquee = [
-  { src: rGr0, alt: 'Грантек: перший екран' },
-  { src: rTp0, alt: 'TEPLEZH: перший екран' },
-  { src: oHero, alt: 'Oksana Aesthetics: перший екран' },
-  { src: rGr1, alt: 'Грантек: каталог' },
-  { src: rGr2, alt: 'Грантек: полотно ППЕ' },
-  { src: rTp1, alt: 'TEPLEZH: нові надходження' },
-  { src: rGr3, alt: 'Грантек: профілі та ізоляція' },
-  { src: oAbout, alt: 'Oksana Aesthetics: про мене' },
-  { src: rTp2, alt: 'TEPLEZH: бестселер' },
-  { src: rGr5, alt: 'Грантек: дилерам' },
-  { src: rGr6, alt: 'Грантек: переваги виробника' },
-  { src: rGr4, alt: 'Грантек: пакети та наповнювач' },
-  { src: rTp3, alt: 'TEPLEZH: лукбук' },
-  { src: rGr7, alt: 'Грантек: зворотний дзвінок' },
+  { src: rGr0, alt: { uk: 'Грантек: перший екран', en: 'Grantek: home screen' } },
+  { src: rTp0, alt: { uk: 'TEPLEZH: перший екран', en: 'TEPLEZH: home screen' } },
+  { src: oHero, alt: { uk: 'Oksana Aesthetics: перший екран', en: 'Oksana Aesthetics: home screen' } },
+  { src: rGr1, alt: { uk: 'Грантек: каталог', en: 'Grantek: catalog' } },
+  { src: rGr2, alt: { uk: 'Грантек: полотно ППЕ', en: 'Grantek: PE foam sheet' } },
+  { src: rTp1, alt: { uk: 'TEPLEZH: нові надходження', en: 'TEPLEZH: new arrivals' } },
+  { src: rGr3, alt: { uk: 'Грантек: профілі та ізоляція', en: 'Grantek: profiles and insulation' } },
+  { src: oAbout, alt: { uk: 'Oksana Aesthetics: про мене', en: 'Oksana Aesthetics: about me' } },
+  { src: rTp2, alt: { uk: 'TEPLEZH: бестселер', en: 'TEPLEZH: bestseller' } },
+  { src: rGr5, alt: { uk: 'Грантек: дилерам', en: 'Grantek: for dealers' } },
+  { src: rGr6, alt: { uk: 'Грантек: переваги виробника', en: 'Grantek: why the manufacturer' } },
+  { src: rGr4, alt: { uk: 'Грантек: пакети та наповнювач', en: 'Grantek: bags and filler' } },
+  { src: rTp3, alt: { uk: 'TEPLEZH: лукбук', en: 'TEPLEZH: lookbook' } },
+  { src: rGr7, alt: { uk: 'Грантек: зворотний дзвінок', en: 'Grantek: callback request' } },
 ]
 
-export const services = [
-  { name: 'ШІ-адміністратор 24/7', desc: 'Відповідає в Direct, Telegram і Viber за 30 секунд, консультує за вашим прайсом і записує в CRM. Складні питання передає живому адміну.' },
-  { name: 'ШІ-рішення під ключ', desc: 'Асистент, лендинг і 3 рекламні відео як одна система. Плюс щомісячний звіт: скільки звернень прийшло вночі й скільки з них записалося.' },
-  { name: 'Сайти й лендинги', desc: 'Послуги, ціни, відгуки, кнопка запису й аналітика. Швидко відкривається з телефону.' },
-  { name: 'ШІ-бот', desc: 'Бот для Telegram або Instagram: FAQ, квізи, видача матеріалів, збір заявок у таблицю.' },
+export const services: { name: L; desc: L }[] = [
+  {
+    name: { uk: 'ШІ-адміністратор 24/7', en: '24/7 AI receptionist' },
+    desc: { uk: 'Відповідає в Direct, Telegram і Viber за 30 секунд, консультує за вашим прайсом і записує в CRM. Складні питання передає живому адміну.', en: 'Replies in Instagram Direct, Telegram and Viber within 30 seconds, answers from your price list and logs bookings in your CRM. Hands complex questions to a human admin.' },
+  },
+  {
+    name: { uk: 'ШІ-рішення під ключ', en: 'Turnkey AI package' },
+    desc: { uk: 'Асистент, лендинг і 3 рекламні відео як одна система. Плюс щомісячний звіт: скільки звернень прийшло вночі й скільки з них записалося.', en: 'Assistant, landing page and 3 video ads working as one system. Plus a monthly report: how many enquiries came in at night and how many of them booked.' },
+  },
+  {
+    name: { uk: 'Сайти й лендинги', en: 'Websites and landing pages' },
+    desc: { uk: 'Послуги, ціни, відгуки, кнопка запису й аналітика. Швидко відкривається з телефону.', en: 'Services, prices, reviews, a booking button and analytics. Loads fast on a phone.' },
+  },
+  {
+    name: { uk: 'ШІ-бот', en: 'AI bot' },
+    desc: { uk: 'Бот для Telegram або Instagram: FAQ, квізи, видача матеріалів, збір заявок у таблицю.', en: 'A Telegram or Instagram bot: FAQ, quizzes, lead magnets, leads collected into a spreadsheet.' },
+  },
 ]
 
-export const projects = [
+export const projects: { name: string; category: L; desc: L; href: string; domain: string; desktop: string; mobile: string }[] = [
   {
     name: 'Грантек',
-    category: 'Клієнт · концепт редизайну',
-    desc: 'B2B-сайт виробника спіненого поліетилену: каталог, галузі, запит ціни.',
+    category: { uk: 'Клієнт · концепт редизайну', en: 'Client · redesign concept' },
+    desc: { uk: 'B2B-сайт виробника спіненого поліетилену: каталог, галузі, запит ціни.', en: 'B2B site for a polyethylene foam manufacturer: catalog, industries, quote request.' },
     href: 'https://grantek.vercel.app/',
     domain: 'grantek.vercel.app',
     desktop: mkGrantekD,
@@ -56,8 +69,8 @@ export const projects = [
   },
   {
     name: 'TEPLEZH',
-    category: 'Клієнт · ювелірний магазин',
-    desc: 'Інтернет-магазин прикрас ручної роботи: каталог, фільтри, кошик, UA/EN.',
+    category: { uk: 'Клієнт · ювелірний магазин', en: 'Client · jewellery store' },
+    desc: { uk: 'Інтернет-магазин прикрас ручної роботи: каталог, фільтри, кошик, UA/EN.', en: 'Online store for handmade jewellery: catalog, filters, cart, UA/EN.' },
     href: 'https://www.teplezh.store/uk',
     domain: 'teplezh.store',
     desktop: mkTeplezhD,
@@ -65,8 +78,8 @@ export const projects = [
   },
   {
     name: 'Oksana Aesthetics',
-    category: 'Клієнт · естетичний косметолог, Київ',
-    desc: 'Сайт косметолога: послуги й ціни, роботи та онлайн-запис за 3 кроки.',
+    category: { uk: 'Клієнт · естетичний косметолог, Київ', en: 'Client · aesthetic cosmetologist, Kyiv' },
+    desc: { uk: 'Сайт косметолога: послуги й ціни, роботи та онлайн-запис за 3 кроки.', en: "Cosmetologist's site: services and prices, portfolio and 3-step online booking." },
     href: 'https://oksana-aesthetics.vercel.app/',
     domain: 'oksana-aesthetics.vercel.app',
     desktop: mkOksanaD,

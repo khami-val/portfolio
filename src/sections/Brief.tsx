@@ -4,8 +4,7 @@ import FadeIn from '../components/FadeIn'
 import RevealHeading from '../components/RevealHeading'
 import { TELEGRAM } from '../components/Buttons'
 import { buildBriefMessage, telegramLink, validateBrief, type BriefFields, type BriefErrors } from '../lib/brief'
-
-const NEEDS = ['Сайт', 'ШІ-адміністратор', 'Рекламне відео', 'Під ключ']
+import { useLang } from '../i18n'
 const EMAIL = 'khamidullinavaleriia@gmail.com'
 
 type Fields = BriefFields
@@ -56,18 +55,21 @@ function Chip({ on, onClick, children, role }: { on: boolean; onClick: () => voi
 }
 
 export default function Brief() {
+  const { lang, t } = useLang()
+  const b = t.brief
   const [f, setF] = useState<Fields>({ name: '', contact: '', business: '', message: '' })
-  const [needs, setNeeds] = useState<string[]>([])
+  // chips are kept by position so a picked need survives a language switch
+  const [needs, setNeeds] = useState<number[]>([])
   const [errors, setErrors] = useState<BriefErrors>({})
   const [sent, setSent] = useState<string | null>(null)
   const set = (k: keyof Fields) => (v: string) => { setF((p) => ({ ...p, [k]: v })); setErrors((e) => ({ ...e, [k]: undefined })) }
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const err = validateBrief(f)
+    const err = validateBrief(f, lang)
     setErrors(err)
     if (Object.keys(err).length) { document.getElementById(`brief-${Object.keys(err)[0]}`)?.focus(); return }
-    const msg = buildBriefMessage(f, needs)
+    const msg = buildBriefMessage(f, needs.map((i) => b.needs[i]), lang)
     navigator.clipboard?.writeText(msg).catch(() => {})
     window.open(telegramLink(TELEGRAM, msg), '_blank', 'noopener')
     setSent(msg)
@@ -75,9 +77,9 @@ export default function Brief() {
 
   return (
     <section id="brief" className="relative z-[25] -mt-10 rounded-t-[40px] bg-[#F4F4F5] px-5 pb-28 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pb-32 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pb-40 md:pt-32">
-      <RevealHeading text="Бриф" className="hero-heading text-center font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }} />
+      <RevealHeading key={lang} text={b.heading} className="hero-heading text-center font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }} />
       <FadeIn as="p" delay={0.1} className="mx-auto mt-8 max-w-xl text-center font-light text-[#0C0C0C]/80" style={{ fontSize: 'clamp(1rem, 1.8vw, 1.3rem)' }}>
-        Розкажіть про бізнес за 1 хвилину. Відповім протягом 15 хвилин з ідеями та орієнтовною ціною.
+        {b.intro}
       </FadeIn>
 
       <FadeIn delay={0.15} className="mx-auto mt-14 max-w-3xl">
@@ -86,37 +88,37 @@ export default function Brief() {
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#B600A8] shadow-[0_0_24px_rgba(182,0,168,.5)]">
               <Check className="h-7 w-7" aria-hidden="true" />
             </div>
-            <h3 className="text-2xl font-medium uppercase">Дякую!</h3>
+            <h3 className="text-2xl font-medium uppercase">{b.thanks}</h3>
             <p className="max-w-md font-light text-[#0C0C0C]/70">
-              Відкрила Telegram з готовим повідомленням. Залишилось натиснути «Надіслати». Текст також скопійовано.
+              {b.thanksText}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={telegramLink(TELEGRAM, sent)} target="_blank" rel="noopener" className="rounded-full border-2 border-[#0C0C0C] px-6 py-3 text-sm font-medium uppercase tracking-widest hover:bg-[#0C0C0C]/10">
-                Відкрити Telegram
+                {b.openTelegram}
               </a>
-              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Бриф з сайту khami.studio')}&body=${encodeURIComponent(sent)}`} className="rounded-full border-2 border-[#0C0C0C]/30 px-6 py-3 text-sm font-medium uppercase tracking-widest hover:bg-[#0C0C0C]/10">
-                Надіслати на email
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(b.emailSubject)}&body=${encodeURIComponent(sent)}`} className="rounded-full border-2 border-[#0C0C0C]/30 px-6 py-3 text-sm font-medium uppercase tracking-widest hover:bg-[#0C0C0C]/10">
+                {b.sendEmail}
               </a>
             </div>
           </div>
         ) : (
           <form noValidate onSubmit={submit} className="flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="name" label="Ваше ім'я" value={f.name} onChange={set('name')} required error={errors.name} autoComplete="name" />
-              <Field id="contact" label="Telegram або телефон" value={f.contact} onChange={set('contact')} required error={errors.contact} autoComplete="tel" />
+              <Field id="name" label={b.name} value={f.name} onChange={set('name')} required error={errors.name} autoComplete="name" />
+              <Field id="contact" label={b.contact} value={f.contact} onChange={set('contact')} required error={errors.contact} autoComplete="tel" />
             </div>
-            <Field id="business" label="Бізнес і місто, напр. салон краси, Київ" value={f.business} onChange={set('business')} autoComplete="organization" />
+            <Field id="business" label={b.business} value={f.business} onChange={set('business')} autoComplete="organization" />
 
             <fieldset className="mb-4 mt-4">
-              <legend className="mb-3 pl-1 text-xs font-light uppercase tracking-widest text-[#0C0C0C]/60">Що потрібно</legend>
+              <legend className="mb-3 pl-1 text-xs font-light uppercase tracking-widest text-[#0C0C0C]/60">{b.needsLegend}</legend>
               <div className="flex flex-wrap gap-2">
-                {NEEDS.map((n) => (
-                  <Chip key={n} role="checkbox" on={needs.includes(n)} onClick={() => setNeeds((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]))}>{n}</Chip>
+                {b.needs.map((n, i) => (
+                  <Chip key={i} role="checkbox" on={needs.includes(i)} onClick={() => setNeeds((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))}>{n}</Chip>
                 ))}
               </div>
             </fieldset>
 
-            <Field id="message" label="Розкажіть про задачу" value={f.message} onChange={set('message')} textarea />
+            <Field id="message" label={b.message} value={f.message} onChange={set('message')} textarea />
 
             <div className="mt-6 flex flex-col items-center gap-4">
               <button
@@ -129,10 +131,10 @@ export default function Brief() {
                 }}
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                Надіслати бриф
+                {b.submit}
               </button>
               <p className="max-w-md text-center text-xs font-light text-[#0C0C0C]/60">
-                Заявка відкриється в Telegram, нічого не зберігається на сайті. Надсилаючи, ви погоджуєтесь з політикою конфіденційності.
+                {b.note}
               </p>
             </div>
           </form>

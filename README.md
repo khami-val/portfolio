@@ -1,4 +1,4 @@
-# EMBR — сайт Валерії (khami_val)
+# khami.studio — сайт Валерії (khami_val)
 
 Vite + React + TypeScript + Tailwind + Framer Motion.
 

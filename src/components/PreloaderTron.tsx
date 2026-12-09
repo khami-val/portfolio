@@ -118,8 +118,8 @@ export default function PreloaderTron({ onDone }: { onDone: () => void }) {
         <div className="font-mono text-sm uppercase tracking-[0.4em] sm:text-base" style={{ color: CYAN, textShadow: `0 0 12px ${CYAN}` }}>
           Вхід у систему…
         </div>
-        <div className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(3rem, 12vw, 9rem)' }}>
-          EMBR
+        <div className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(2rem, 9vw, 6rem)' }}>
+          khami.studio
         </div>
         <div className="w-[min(70vw,320px)]">
           <div className="h-[3px] overflow-hidden rounded-full" style={{ background: 'rgba(94,246,255,.15)' }}>
