@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const skipIntro = async (page: Page) => {
-  await page.addInitScript(() => sessionStorage.setItem('embr-intro-seen', '1'))
+  await page.addInitScript(() => sessionStorage.setItem('khami-intro-seen', '1'))
 }
 
 test('intro loader plays once, then the site opens', async ({ page }) => {
@@ -88,4 +88,30 @@ test('no horizontal scroll and no broken images', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0)
   const broken = await page.locator('img').evaluateAll((imgs) => imgs.filter((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth === 0).map((i) => (i as HTMLImageElement).src))
   expect(broken).toEqual([])
+})
+
+test('UA/EN switch translates the page and survives a reload', async ({ page }) => {
+  await skipIntro(page)
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'uk')
+  await page.getByRole('group', { name: 'Мова сайту' }).getByRole('button', { name: 'EN' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Lera")
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page).toHaveURL(/\?lang=en/)
+  await expect(page.locator('#brief')).toContainText('Send brief')
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Lera")
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  const menu = page.getByRole('dialog', { name: 'Menu' })
+  await expect(menu.locator('a[href="#projects"]')).toHaveText('Projects')
+  await menu.getByRole('button', { name: 'UA' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Привіт, я Лера')
+})
+
+test('?lang=en opens the English version directly', async ({ page }) => {
+  await skipIntro(page)
+  await page.goto('/?lang=en')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Lera")
+  await expect(page).toHaveTitle(/websites, AI receptionist/)
 })

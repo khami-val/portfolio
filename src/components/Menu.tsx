@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Instagram, Send } from 'lucide-react'
 import { TELEGRAM } from './Buttons'
+import { LangSwitch, useLang } from '../i18n'
 
 const SOCIALS = [
   { icon: Send, label: 'Telegram', href: TELEGRAM },
@@ -14,10 +15,11 @@ const EASE = [0.76, 0, 0.24, 1] as const
 export type MenuLink = { label: string; href: string; className?: string }
 
 function Burger({ open, onClick }: { open: boolean; onClick: () => void }) {
+  const { t } = useLang()
   return (
       <button
         type="button"
-        aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
+        aria-label={open ? t.menu.close : t.menu.open}
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={onClick}
@@ -36,6 +38,7 @@ function Burger({ open, onClick }: { open: boolean; onClick: () => void }) {
 export default function Menu({ links }: { links: MenuLink[] }) {
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
+  const { t } = useLang()
 
   useEffect(() => {
     if (!open) return
@@ -56,17 +59,18 @@ export default function Menu({ links }: { links: MenuLink[] }) {
             id="site-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Меню"
+            aria-label={t.menu.dialog}
             className="fixed inset-0 z-[90] flex flex-col justify-between bg-white px-5 pb-8 pt-28 text-[#0C0C0C] sm:px-8 md:px-14"
             initial={reduce ? { opacity: 0 } : { clipPath: 'circle(0% at calc(100% - 3rem) 3rem)' }}
             animate={reduce ? { opacity: 1 } : { clipPath: 'circle(150% at calc(100% - 3rem) 3rem)' }}
             exit={reduce ? { opacity: 0 } : { clipPath: 'circle(0% at calc(100% - 3rem) 3rem)' }}
             transition={{ duration: reduce ? 0.2 : 0.7, ease: EASE }}
           >
-            <div className="absolute right-5 top-5 sm:right-8 md:right-14 md:top-7">
+            <div className="absolute right-5 top-5 flex items-center gap-3 sm:right-8 sm:gap-5 md:right-14 md:top-7">
+              <LangSwitch className="-mt-1" />
               <Burger open onClick={() => setOpen(false)} />
             </div>
-            <nav aria-label="Розділи" className="flex flex-col gap-2">
+            <nav aria-label={t.menu.nav} className="flex flex-col gap-2">
               {links.map((l, i) => (
                 <span key={l.href} className={`overflow-hidden ${l.className ?? ''}`}>
                   <motion.a
@@ -106,7 +110,7 @@ export default function Menu({ links }: { links: MenuLink[] }) {
             >
               <span className="flex items-center gap-2.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#16a34a]" aria-hidden="true" />
-                Беру нові проєкти
+                {t.status.open}
               </span>
             </motion.div>
           </motion.div>

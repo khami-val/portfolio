@@ -13,11 +13,15 @@ describe('content', () => {
     projects.forEach((p) => expect(p.href).toMatch(/^https:\/\//))
   })
   it('all images have alt text', () => {
-    marquee.forEach((m) => expect(m.alt.trim()).not.toBe(''))
+    marquee.forEach((m) => { expect(m.alt.uk.trim()).not.toBe(''); expect(m.alt.en.trim()).not.toBe('') })
     projects.forEach((p) => { expect(p.desktop).toBeTruthy(); expect(p.mobile).toBeTruthy(); expect(p.href).toContain(p.domain) })
   })
   it('services are listed', () => {
     expect(services.length).toBeGreaterThanOrEqual(4)
+  })
+  it('services and projects are written in both languages', () => {
+    services.forEach((s) => { expect(s.name.en).toBeTruthy(); expect(s.desc.en).toBeTruthy(); expect(s.desc.en).not.toBe(s.desc.uk) })
+    projects.forEach((p) => { expect(p.category.en).toBeTruthy(); expect(p.desc.en).toBeTruthy() })
   })
   it('Telegram points to @khami_val', () => {
     expect(TELEGRAM).toBe('https://t.me/khami_val')

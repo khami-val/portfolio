@@ -6,8 +6,9 @@ import Services from './sections/Services'
 import Projects from './sections/Projects'
 import Brief from './sections/Brief'
 import Contact from './sections/Contact'
+import { LangProvider } from './i18n'
 
-const KEY = 'embr-intro-seen'
+const KEY = 'khami-intro-seen'
 function seen() {
   try { return sessionStorage.getItem(KEY) === '1' } catch { return false }
 }
@@ -20,7 +21,7 @@ export default function App() {
     setIntro(false)
   }
   return (
-    <>
+    <LangProvider>
       {intro && <Preloader onDone={done} />}
       {/* sections mount after the intro so their entrance animations are seen */}
       {!intro && (
@@ -33,6 +34,6 @@ export default function App() {
           <Contact />
         </main>
       )}
-    </>
+    </LangProvider>
   )
 }

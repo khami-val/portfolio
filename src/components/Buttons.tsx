@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
+import { useLang } from '../i18n'
 
 export const TELEGRAM = 'https://t.me/khami_val'
 
-export function ContactButton({ label = 'Написати', href = TELEGRAM }: { label?: ReactNode; href?: string }) {
+export function ContactButton({ label, href = TELEGRAM }: { label?: ReactNode; href?: string }) {
+  const { t } = useLang()
   return (
     <a
       href={href}
@@ -16,12 +18,13 @@ export function ContactButton({ label = 'Написати', href = TELEGRAM }: {
         outlineOffset: '-3px',
       }}
     >
-      {label}
+      {label ?? t.buttons.write}
     </a>
   )
 }
 
-export function LiveProjectButton({ href, label = 'Дивитися сайт' }: { href: string; label?: string }) {
+export function LiveProjectButton({ href, label }: { href: string; label?: string }) {
+  const { t } = useLang()
   return (
     <a
       href={href}
@@ -29,7 +32,7 @@ export function LiveProjectButton({ href, label = 'Дивитися сайт' }:
       rel="noopener"
       className="inline-block whitespace-nowrap rounded-full border-2 border-[#0C0C0C] px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base font-medium uppercase tracking-widest text-[#0C0C0C] transition-colors duration-200 hover:bg-[#0C0C0C]/10"
     >
-      {label}
+      {label ?? t.buttons.viewSite}
     </a>
   )
 }

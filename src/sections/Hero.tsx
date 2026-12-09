@@ -4,21 +4,22 @@ import FadeIn from '../components/FadeIn'
 import Menu from '../components/Menu'
 import avatar from '../assets/avatar.webp'
 import { marquee } from '../data'
+import { LangSwitch, useLang, type Dict } from '../i18n'
 
-const links = [
-  { label: 'Про мене', href: '#about', className: 'hidden md:block' },
-  { label: 'Проєкти', href: '#projects' },
-  { label: 'Бриф', href: '#brief' },
-  { label: 'Контакт', href: '#contact' },
+const links = (t: Dict) => [
+  { label: t.nav.about, href: '#about', className: 'hidden md:block' },
+  { label: t.nav.projects, href: '#projects' },
+  { label: t.nav.brief, href: '#brief' },
+  { label: t.nav.contact, href: '#contact' },
 ]
 
 // 14 screens around the ring: client sites first, then the rest of the work
 const screens = marquee.slice(0, 14)
 while (screens.length < 14) screens.push(...screens.slice(0, 14 - screens.length))
 
-const TAGLINE: [string, boolean][] = 'Створю для Вашого бізнесу'.split(' ').map((w) => [w, false] as [string, boolean])
-  .concat('сайт, ШІ-адміністратора та відео,'.split(' ').map((w) => [w, true] as [string, boolean]))
-  .concat('які приводять клієнтів'.split(' ').map((w) => [w, false] as [string, boolean]))
+/** Tagline words; the middle part (what I make) is set in full black. */
+const tagline = ([a, b, c]: [string, string, string]): [string, boolean][] =>
+  [[a, false], [b, true], [c, false]].flatMap(([part, strong]) => (part as string).split(' ').map((w) => [w, strong as boolean] as [string, boolean]))
 
 function Ring() {
   const reduce = useReducedMotion()
@@ -52,6 +53,7 @@ function Ring() {
 }
 
 function Cta() {
+  const { t } = useLang()
   return (
     <a
       href="#brief"
@@ -60,13 +62,14 @@ function Cta() {
       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0C0C0C] text-white transition-transform duration-300 group-hover:translate-x-1">
         <ArrowRight className="h-5 w-5" aria-hidden="true" />
       </span>
-      <span className="text-sm font-medium uppercase tracking-widest md:text-base">Почати проєкт</span>
+      <span className="text-sm font-medium uppercase tracking-widest md:text-base">{t.hero.cta}</span>
     </a>
   )
 }
 
 export default function Hero() {
   const reduce = useReducedMotion()
+  const { t } = useLang()
   return (
     <section className="relative h-[100svh] max-h-[900px] min-h-[620px] select-none overflow-hidden lg:max-h-none bg-white text-[#0C0C0C]">
       <Ring />
@@ -82,15 +85,18 @@ export default function Hero() {
               {!reduce && <span className="absolute inset-0 animate-ping rounded-full bg-[#16a34a]/50" />}
               <span className="relative h-2.5 w-2.5 rounded-full bg-[#16a34a]" />
             </span>
-            Беру нові проєкти
+            {t.status.open}
           </span>
           <span className="h-5 w-px bg-black/15" />
           <span className="flex items-center gap-2">
             <MapPin className="h-4 w-4 text-[#0C0C0C]/80" aria-hidden="true" />
-            Працюю онлайн
+            {t.status.online}
           </span>
         </div>
-        <Menu links={links} />
+        <div className="flex items-center gap-3 sm:gap-5">
+          <LangSwitch className="-mt-1" />
+          <Menu links={links(t)} />
+        </div>
       </FadeIn>
 
       {/* avatar, anchored to the bottom edge */}
@@ -100,7 +106,7 @@ export default function Hero() {
             <div aria-hidden="true" className="absolute inset-[10%_8%_0] -z-10 rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(182,0,168,.28), rgba(118,33,176,.12) 60%, transparent 80%)' }} />
             <motion.img
               src={avatar}
-              alt="Валерія, засновниця khami.studio"
+              alt={t.hero.avatarAlt}
               width={848}
               height={1200}
               draggable={false}
@@ -119,11 +125,11 @@ export default function Hero() {
       {/* bottom-left (centered on phones): who + CTA */}
       <div className="absolute bottom-10 left-5 right-5 z-30 text-center sm:left-8 sm:right-8 md:bottom-12 md:left-14 md:right-auto md:text-left">
         <h1>
-          <FadeIn as="span" delay={0.15} y={20} className="block text-xs font-light uppercase tracking-[0.3em] text-[#0C0C0C]/70 md:text-sm">Привіт, я Лера</FadeIn>
+          <FadeIn as="span" delay={0.15} y={20} className="block text-xs font-light uppercase tracking-[0.3em] text-[#0C0C0C]/70 md:text-sm">{t.hero.hi}</FadeIn>
           <span className="mx-auto mt-4 block max-w-[640px] text-[clamp(1.6rem,6.7vw,2.75rem)] font-semibold uppercase leading-[1.08] tracking-tight text-[#0C0C0C]/45 md:mx-0 md:text-[clamp(1.5rem,2.9vw,2.75rem)] lg:max-w-[max(380px,calc(50vw-330px))] lg:text-[clamp(1.75rem,2.2vw,2.6rem)]">
-            {TAGLINE.map(([w, strong], i) => (
+            {tagline(t.hero.tagline).map(([w, strong], i) => (
               <motion.span
-                key={i}
+                key={`${t.hero.hi}-${i}`}
                 className={`inline-block ${strong ? 'text-[#0C0C0C]' : ''}`}
                 initial={reduce ? false : { opacity: 0, y: '0.6em', filter: 'blur(8px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
