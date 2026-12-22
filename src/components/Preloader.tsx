@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n'
 
 const MIN_MS = 2200
 const WORD = 'khami.studio'
@@ -8,6 +9,7 @@ const EASE = [0.76, 0, 0.24, 1] as const
 /** Minimal white loader: letters rise in, a hairline fills, then the screen lifts away. */
 export default function Preloader({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion()
+  const { t } = useLang()
   const [pct, setPct] = useState(0)
   const [leaving, setLeaving] = useState(false)
 
@@ -31,14 +33,14 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
     <motion.div
       role="status"
       aria-live="polite"
-      aria-label={`Завантаження ${pct}%`}
+      aria-label={`${t.loader.label} ${pct}%`}
       className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-white text-[#0C0C0C]"
       initial={{ y: 0 }}
       animate={leaving ? (reduce ? { opacity: 0 } : { y: '-100%' }) : { y: 0 }}
       transition={{ duration: reduce ? 0.3 : 0.9, ease: EASE }}
       onAnimationComplete={() => leaving && onDone()}
       onClick={() => setLeaving(true)}
-      title="Натисніть, щоб пропустити"
+      title={t.loader.skip}
     >
       <motion.div
         className="flex flex-col items-center"
@@ -69,7 +71,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
             <div className="h-px bg-[#0C0C0C]" style={{ width: `${pct}%`, transition: 'width .12s linear' }} />
           </div>
           <div className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-black/45">
-            <span>Завантаження</span>
+            <span>{t.loader.label}</span>
             <span className="tabular-nums">{String(pct).padStart(3, '0')}</span>
           </div>
         </motion.div>

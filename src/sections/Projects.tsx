@@ -4,6 +4,7 @@ import FadeIn from '../components/FadeIn'
 import RevealHeading from '../components/RevealHeading'
 import { LiveProjectButton } from '../components/Buttons'
 import { projects } from '../data'
+import { useLang } from '../i18n'
 
 type P = (typeof projects)[number]
 
@@ -40,6 +41,7 @@ function Phone({ src, alt }: { src: string; alt: string }) {
 function Card({ p, index, total, progress }: { p: P; index: number; total: number; progress: MotionValue<number> }) {
   const targetScale = 1 - (total - 1 - index) * 0.03
   const scale = useTransform(progress, [index / total, 1], [1, targetScale])
+  const { lang, t } = useLang()
   return (
     <div className="sticky top-24 flex h-[85vh] items-start md:top-32">
       <motion.article
@@ -51,22 +53,22 @@ function Card({ p, index, total, progress }: { p: P; index: number; total: numbe
             {String(index + 1).padStart(2, '0')}
           </span>
           <div>
-            <div className="text-xs font-light uppercase tracking-widest text-[#0C0C0C]/60 sm:text-sm">{p.category}</div>
+            <div className="text-xs font-light uppercase tracking-widest text-[#0C0C0C]/60 sm:text-sm">{p.category[lang]}</div>
             <h3 className="mt-1 font-medium uppercase text-[#0C0C0C]" style={{ fontSize: 'clamp(1.2rem, 2.4vw, 2.2rem)' }}>
               {p.name}
             </h3>
           </div>
-          <p className="max-w-sm font-light leading-relaxed text-[#0C0C0C]/70">{p.desc}</p>
+          <p className="max-w-sm font-light leading-relaxed text-[#0C0C0C]/70">{p.desc[lang]}</p>
           <div>
             <LiveProjectButton href={p.href} />
           </div>
         </div>
         <div className="relative pb-6 pr-[12%] sm:pb-10">
           <div className="transition-transform duration-500 ease-out group-hover:-translate-y-1">
-            <Browser src={p.desktop} alt={`${p.name}: сайт на компʼютері`} domain={p.domain} />
+            <Browser src={p.desktop} alt={`${p.name}: ${t.projects.desktopAlt}`} domain={p.domain} />
           </div>
           <div className="absolute bottom-0 right-0 w-[24%] transition-transform duration-500 ease-out group-hover:-translate-y-2">
-            <Phone src={p.mobile} alt={`${p.name}: сайт на телефоні`} />
+            <Phone src={p.mobile} alt={`${p.name}: ${t.projects.mobileAlt}`} />
           </div>
         </div>
       </motion.article>
@@ -77,9 +79,10 @@ function Card({ p, index, total, progress }: { p: P; index: number; total: numbe
 export default function Projects() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const { lang, t } = useLang()
   return (
     <section id="projects" className="relative z-10 -mt-10 rounded-t-[40px] bg-white px-5 pb-24 pt-20 md:pb-32 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32">
-      <RevealHeading text="Проєкти" className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }} />
+      <RevealHeading key={lang} text={t.projects.heading} className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }} />
       <div ref={ref} className="mx-auto max-w-6xl">
         {projects.map((p, i) => (
           <Card key={p.name} p={p} index={i} total={projects.length} progress={scrollYProgress} />

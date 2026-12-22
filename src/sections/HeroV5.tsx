@@ -52,7 +52,7 @@ export default function HeroV5() {
               />
               <motion.img
                 src={avatar}
-                alt="Валерія, засновниця EMBR"
+                alt="Валерія, засновниця khami.studio"
                 width={848}
                 height={1200}
                 draggable={false}

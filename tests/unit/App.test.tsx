@@ -9,11 +9,11 @@ describe('App intro', () => {
     expect(document.querySelector('main')).toBeNull()
     fireEvent.click(screen.getByRole('status'))
     await waitFor(() => expect(document.querySelector('main')).not.toBeNull(), { timeout: 3000 })
-    expect(sessionStorage.getItem('embr-intro-seen')).toBe('1')
+    expect(sessionStorage.getItem('khami-intro-seen')).toBe('1')
   })
 
   it('skips the loader when it was already seen this session', () => {
-    sessionStorage.setItem('embr-intro-seen', '1')
+    sessionStorage.setItem('khami-intro-seen', '1')
     render(<App />)
     expect(screen.queryByRole('status', { name: /Завантаження/ })).toBeNull()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Привіт, я Лера')
