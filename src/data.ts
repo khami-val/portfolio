@@ -60,10 +60,10 @@ export const services: { name: L; desc: L }[] = [
 export const projects: { name: string; category: L; desc: L; href: string; domain: string; desktop: string; mobile: string }[] = [
   {
     name: 'Грантек',
-    category: { uk: 'Клієнт · концепт редизайну', en: 'Client · redesign concept' },
+    category: { uk: 'Клієнт · редизайн сайту', en: 'Client · website redesign' },
     desc: { uk: 'B2B-сайт виробника спіненого поліетилену: каталог, галузі, запит ціни.', en: 'B2B site for a polyethylene foam manufacturer: catalog, industries, quote request.' },
-    href: 'https://grantek.vercel.app/',
-    domain: 'grantek.vercel.app',
+    href: 'https://grantek.ua/',
+    domain: 'grantek.ua',
     desktop: mkGrantekD,
     mobile: mkGrantekM,
   },
