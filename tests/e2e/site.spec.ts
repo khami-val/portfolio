@@ -115,3 +115,13 @@ test('?lang=en opens the English version directly', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Lera")
   await expect(page).toHaveTitle(/websites, AI receptionist/)
 })
+
+test('deep link to #process skips the intro and shows the section in English', async ({ page }) => {
+  await page.goto('/?lang=en#process')
+  await expect(page.getByRole('status', { name: /Loading|Завантаження/ })).toHaveCount(0)
+  const sec = page.locator('#process')
+  await expect(sec.getByRole('heading', { name: 'How I build' })).toBeInViewport()
+  await expect(sec.locator('ol > li')).toHaveCount(4)
+  await expect(sec.getByText('Claude Code', { exact: true })).toBeVisible()
+  await expect(sec.locator('a[href^="https://t.me/khami_val"]')).toHaveCount(1)
+})

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { marquee, plans, projects, services } from '../../src/data'
+import { marquee, plans, processSteps, projects, quality, services, stack } from '../../src/data'
 import { TELEGRAM } from '../../src/components/Buttons'
 
 describe('content', () => {
@@ -22,6 +22,12 @@ describe('content', () => {
   it('services and projects are written in both languages', () => {
     services.forEach((s) => { expect(s.name.en).toBeTruthy(); expect(s.desc.en).toBeTruthy(); expect(s.desc.en).not.toBe(s.desc.uk) })
     projects.forEach((p) => { expect(p.category.en).toBeTruthy(); expect(p.desc.en).toBeTruthy() })
+  })
+  it('process: 4 steps in both languages, stack and checks listed', () => {
+    expect(processSteps).toHaveLength(4)
+    processSteps.forEach((s) => { expect(s.name.en).toBeTruthy(); expect(s.desc.uk).toBeTruthy(); expect(s.desc.en).not.toBe(s.desc.uk) })
+    expect(stack).toContain('Claude Code')
+    expect(quality).toContain('Playwright')
   })
   it('Telegram points to @khami_val', () => {
     expect(TELEGRAM).toBe('https://t.me/khami_val')

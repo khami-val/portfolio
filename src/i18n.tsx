@@ -16,7 +16,7 @@ const uk = {
   langSwitch: 'Мова сайту',
   loader: { label: 'Завантаження', skip: 'Натисніть, щоб пропустити' },
   menu: { open: 'Відкрити меню', close: 'Закрити меню', dialog: 'Меню', nav: 'Розділи' },
-  nav: { about: 'Про мене', projects: 'Проєкти', brief: 'Бриф', contact: 'Контакт' },
+  nav: { about: 'Про мене', projects: 'Проєкти', process: 'Як я працюю', brief: 'Бриф', contact: 'Контакт' },
   status: { open: 'Беру нові проєкти', online: 'Працюю онлайн' },
   hero: {
     hi: 'Привіт, я Лера',
@@ -31,6 +31,14 @@ const uk = {
   buttons: { write: 'Написати', writeTelegram: 'Написати в Telegram', viewSite: 'Дивитися сайт' },
   services: { heading: 'Послуги' },
   projects: { heading: 'Проєкти', desktopAlt: 'сайт на компʼютері', mobileAlt: 'сайт на телефоні' },
+  process: {
+    heading: 'Як я працюю',
+    intro: 'Кожен сайт проходить один і той самий шлях: від брифу до запуску. Розробляю з ШІ, а результат перевіряють автоматичні тести.',
+    stackLabel: 'Стек',
+    qualityLabel: 'Перевірка на кожній зміні',
+    hiring: 'Відкрита також до part-time і контрактних ролей у командах: ведення сайтів і веб-проєктів.',
+    hiringCta: 'Написати',
+  },
   brief: {
     heading: 'Бриф',
     intro: 'Розкажіть про бізнес за 1 хвилину. Відповім протягом 15 хвилин з ідеями та орієнтовною ціною.',
@@ -69,7 +77,7 @@ const en: Dict = {
   langSwitch: 'Site language',
   loader: { label: 'Loading', skip: 'Click to skip' },
   menu: { open: 'Open menu', close: 'Close menu', dialog: 'Menu', nav: 'Sections' },
-  nav: { about: 'About', projects: 'Projects', brief: 'Brief', contact: 'Contact' },
+  nav: { about: 'About', projects: 'Projects', process: 'How I build', brief: 'Brief', contact: 'Contact' },
   status: { open: 'Taking new projects', online: 'Working remotely' },
   hero: {
     hi: "Hi, I'm Lera",
@@ -84,6 +92,14 @@ const en: Dict = {
   buttons: { write: 'Message me', writeTelegram: 'Message on Telegram', viewSite: 'View site' },
   services: { heading: 'Services' },
   projects: { heading: 'Projects', desktopAlt: 'desktop site', mobileAlt: 'mobile site' },
+  process: {
+    heading: 'How I build',
+    intro: 'Every site goes through the same path, from brief to launch. I build with AI, and automated tests check the result.',
+    stackLabel: 'Stack',
+    qualityLabel: 'Checked on every change',
+    hiring: 'Also open to part-time and contract roles in teams: running websites and web projects.',
+    hiringCta: 'Message me',
+  },
   brief: {
     heading: 'Brief',
     intro: "Tell me about your business in 1 minute. I'll reply within 15 minutes with ideas and a ballpark price.",

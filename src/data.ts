@@ -92,3 +92,26 @@ export const plans = [
   { tag: 'Рекомендую', name: 'Під ключ', price: '30 000', unit: 'грн', items: ['ШІ-адміністратор у всіх каналах', 'Лендинг із записом і аналітикою', '3 рекламні відео 9:16', 'Звіт: звернення поза робочим часом'], hot: true },
   { tag: 'Після запуску', name: 'Супровід', price: '4 500', unit: 'грн / міс', items: ['Оновлення прайсу й відповідей', '1 нове відео щомісяця', 'Щомісячний звіт', 'Правки сайту'] },
 ]
+
+/* "How I build": the same four steps on every site */
+export const processSteps: { name: L; desc: L }[] = [
+  {
+    name: { uk: 'Бриф і план', en: 'Brief and plan' },
+    desc: { uk: 'Цілі, структура сторінок, етапи та дати. Ви погоджуєте план до початку роботи.', en: 'Goals, sitemap, milestones and dates. You approve the plan before work starts.' },
+  },
+  {
+    name: { uk: 'Дизайн і розробка з ШІ', en: 'Design and build with AI' },
+    desc: { uk: 'Працюю в Claude Code з ролями-агентами: дизайнер, розробник, SEO, копірайтер, QA. Кожен крок за письмовими правилами проєкту.', en: 'I work in Claude Code with role agents: designer, developer, SEO, copywriter, QA. Every step follows written project rules.' },
+  },
+  {
+    name: { uk: 'Автоматична перевірка', en: 'Automated QA' },
+    desc: { uk: 'Типи, unit-тести, E2E на компʼютері й телефоні та Lighthouse на кожній зміні. Форми й заявки тестую до запуску.', en: 'Type checks, unit tests, end-to-end tests on desktop and phone, and Lighthouse on every change. Forms and lead flows are tested before launch.' },
+  },
+  {
+    name: { uk: 'Запуск і супровід', en: 'Launch and support' },
+    desc: { uk: 'Превʼю-посилання на кожну зміну, продакшн лише після перевірок. Передаю доступи й інструкцію, далі супровід.', en: 'A preview link for every change, production only after checks pass. I hand over access and a short guide, then support.' },
+  },
+]
+
+export const stack = ['Claude Code', 'React', 'TypeScript', 'Vite', 'Tailwind', 'Framer Motion', 'GitHub', 'Vercel']
+export const quality = ['TypeScript', 'Vitest', 'Playwright', 'Lighthouse CI ≥ 90', 'CLS ≤ 0.05']
