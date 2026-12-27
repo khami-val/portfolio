@@ -41,6 +41,15 @@ test('burger menu opens, links lead to sections, Esc closes', async ({ page }) =
   await expect(page.locator('#prices')).toHaveCount(0)
 })
 
+test('menu links to the PM cases page in the current language', async ({ page }) => {
+  await skipIntro(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Відкрити меню' }).click()
+  await page.getByRole('dialog', { name: 'Меню' }).getByRole('link', { name: 'Кейси PM' }).click()
+  await expect(page).toHaveURL(/\/cases\/$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Кейси PM' })).toBeVisible()
+})
+
 test('about is hidden on phones, shown on desktop', async ({ page, isMobile }) => {
   await skipIntro(page)
   await page.goto('/')

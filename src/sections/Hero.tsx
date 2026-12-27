@@ -10,6 +10,7 @@ const links = (t: Dict) => [
   { label: t.nav.about, href: '#about', className: 'hidden md:block' },
   { label: t.nav.projects, href: '#projects' },
   { label: t.nav.process, href: '#process' },
+  { label: t.nav.cases, href: t.nav.casesHref },
   { label: t.nav.brief, href: '#brief' },
   { label: t.nav.contact, href: '#contact' },
 ]
