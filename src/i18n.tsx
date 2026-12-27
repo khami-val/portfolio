@@ -16,7 +16,7 @@ const uk = {
   langSwitch: 'Мова сайту',
   loader: { label: 'Завантаження', skip: 'Натисніть, щоб пропустити' },
   menu: { open: 'Відкрити меню', close: 'Закрити меню', dialog: 'Меню', nav: 'Розділи' },
-  nav: { about: 'Про мене', projects: 'Проєкти', process: 'Як я працюю', brief: 'Бриф', contact: 'Контакт' },
+  nav: { about: 'Про мене', projects: 'Проєкти', process: 'Як я працюю', cases: 'Кейси PM', casesHref: '/cases/', brief: 'Бриф', contact: 'Контакт' },
   status: { open: 'Беру нові проєкти', online: 'Працюю онлайн' },
   hero: {
     hi: 'Привіт, я Лера',
@@ -77,7 +77,7 @@ const en: Dict = {
   langSwitch: 'Site language',
   loader: { label: 'Loading', skip: 'Click to skip' },
   menu: { open: 'Open menu', close: 'Close menu', dialog: 'Menu', nav: 'Sections' },
-  nav: { about: 'About', projects: 'Projects', process: 'How I build', brief: 'Brief', contact: 'Contact' },
+  nav: { about: 'About', projects: 'Projects', process: 'How I build', cases: 'PM cases', casesHref: '/cases/?lang=en', brief: 'Brief', contact: 'Contact' },
   status: { open: 'Taking new projects', online: 'Working remotely' },
   hero: {
     hi: "Hi, I'm Lera",
