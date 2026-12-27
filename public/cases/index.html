@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Кейси проєктного менеджменту — Валерія Хамідулліна · khami.studio</title>
+<meta name="description" content="Три кейси з ролі project manager: відділ продакшну з нуля в AdMatrix, B2B-сайт Грантек за 8 тижнів, інтернет-магазин TEPLEZH за 3 тижні." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:title" content="Кейси проєктного менеджменту · khami.studio" />
+<meta property="og:locale" content="uk_UA" />
+<meta property="og:locale:alternate" content="en_US" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #0C0C0C; --muted: rgba(12,12,12,.68); --line: rgba(12,12,12,.1); --soft: #F4F4F5; --accent: #B600A8; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Montserrat, system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+  .brand { font-weight: 800; text-decoration: none; letter-spacing: .02em; }
+  .langs { display: flex; gap: 4px; }
+  .langs button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 999px; font: 600 13px Montserrat, sans-serif; cursor: pointer; color: var(--ink); }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .langs button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1 { font-weight: 800; text-transform: uppercase; line-height: 1; letter-spacing: -.01em; font-size: clamp(2.2rem, 7vw, 5rem); margin: 40px 0 16px; }
+  .lead { font-size: clamp(1rem, 1.7vw, 1.2rem); color: var(--muted); max-width: 680px; margin: 0 0 32px; font-weight: 400; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; margin-bottom: 56px; }
+  .stats div { background: #fff; padding: 20px; }
+  .stats b { display: block; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.1; }
+  .stats span { font-size: 13px; color: var(--muted); }
+  article { border: 1px solid var(--line); border-radius: 32px; padding: clamp(20px, 4vw, 40px); margin-bottom: 28px; background: radial-gradient(120% 120% at 100% 0%, #F3E8F6 0%, #F4F4F5 55%); }
+  .num { font-family: ui-monospace, monospace; color: var(--accent); font-size: 14px; }
+  h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); text-transform: uppercase; font-weight: 800; margin: 6px 0 4px; line-height: 1.15; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .25em; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 4px 0; font-size: 15px; }
+  .result { background: #fff; border-radius: 20px; padding: 16px 20px; margin-top: 20px; }
+  .result ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .result li { font-weight: 600; }
+  .split { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 20px; overflow: hidden; }
+  .split div { background: #fff; padding: 16px 20px; }
+  .note { font-size: 13px; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--soft); border-radius: 24px; padding: 28px; margin: 40px 0 56px; }
+  .cta p { margin: 0; font-weight: 500; max-width: 560px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+  footer { padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+  [data-lang] { display: none; }
+  html[lang="uk"] [data-lang="uk"], html[lang="en"] [data-lang="en"] { display: revert; }
+  @media (max-width: 720px) {
+    .grid, .split { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    article { border-radius: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">khami.studio</a>
+    <div class="langs" role="group" aria-label="Мова / Language">
+      <button type="button" data-set="uk" aria-pressed="true">UA</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ UKRAINIAN ============ -->
+    <section data-lang="uk">
+      <h1>Кейси PM</h1>
+      <p class="lead">Валерія Хамідулліна, project manager. Будую процеси, які працюють без ручного контролю: від відділу продакшну з нуля до запуску сайтів з AI-агентами й автоматичною перевіркою якості.</p>
+      <div class="stats">
+        <div><b>0 → 7+</b><span>людей у відділі за 10 місяців</span></div>
+        <div><b>×3,3</b><span>виробіток: ~300 → ~1000 задач на місяць</span></div>
+        <div><b>2</b><span>сайти запущено у 2026 році: за 8 і за 3 тижні</span></div>
+      </div>
+
+      <article>
+        <span class="num">01</span>
+        <h2>Відділ продакшну з нуля</h2>
+        <p class="meta">AdMatrix · Creative Lead · квітень 2025 – січень 2026</p>
+        <div class="grid">
+          <div>
+            <h3>Задача</h3>
+            <ul><li>Власнику потрібен власний продакшн креативів для медіабаїнгу. Відділу не було: на старті я одна.</li></ul>
+          </div>
+          <div>
+            <h3>Що зробила</h3>
+            <ul>
+              <li>Найняла й зібрала команду 7+ спеціалістів, налаштувала потік задач.</li>
+              <li>Онбординг за 1 місяць: новачок без навичок виходить на рівень junior–middle.</li>
+              <li>Наставництво в парах з ротацією: middle/senior веде junior місяць, потім пари змінюються, обидва дають фідбек.</li>
+              <li>Разом з колегою побудувала систему оцінки: середній час здачі задачі й виробіток по людині та команді.</li>
+              <li>Шаблони After Effects і CSV для версій та локалізації на 10+ мов.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="result">
+          <h3>Результат</h3>
+          <ul><li>~300 → ~1000 задач на місяць</li><li>7+ людей</li><li>0 звільнень за 10 місяців</li><li>процеси передано новому керівнику без збоїв</li></ul>
+        </div>
+      </article>
+
+      <article>
+        <span class="num">02</span>
+        <h2>B2B-сайт виробника: Грантек</h2>
+        <p class="meta">Website Project Lead · 22 жовтня – 14 грудня 2026, 8 тижнів · <a href="https://grantek.ua/" rel="noopener">grantek.ua</a></p>
+        <div class="grid">
+          <div>
+            <h3>Задача</h3>
+            <ul><li>Редизайн сайту виробника з 2 заводами: каталог, галузі, запит ціни, UA/EN, на WordPress клієнта.</li></ul>
+          </div>
+          <div>
+            <h3>Як вела проєкт</h3>
+            <ul>
+              <li>План у 7 фазах із погодженням на кожному етапі: угода, дослідження, контент, дизайн, розробка, запуск, розвиток.</li>
+              <li>Аналіз конкурентів і клієнтів до дизайну, 42 питання клієнту, одне джерело правди для всіх даних.</li>
+              <li>Прототип на 20 реальних товарах з файлів власника замість заглушок.</li>
+              <li>28 змін через окремі запити на злиття: кожна з превʼю й перевірками до продакшну.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="split">
+          <div><h3>Що робила я</h3><ul><li>Обсяг, план і дати</li><li>Комунікація з клієнтом і рішення</li><li>Приймання кожного етапу</li><li>Фінальна перевірка й запуск</li></ul></div>
+          <div><h3>Що робили AI-агенти</h3><ul><li>Чернетки коду, текстів і SEO</li><li>Автоматичні тести</li><li>Перевірка за правилами проєкту</li></ul></div>
+        </div>
+        <div class="result">
+          <h3>Результат</h3>
+          <ul><li>сайт запущено</li><li>каталог, UA/EN, запит ціни</li><li>8 тижнів від старту до запуску</li></ul>
+        </div>
+      </article>
+
+      <article>
+        <span class="num">03</span>
+        <h2>Інтернет-магазин: TEPLEZH</h2>
+        <p class="meta">Website Project Lead · 8–28 листопада 2026, 3 тижні · <a href="https://www.teplezh.store/uk" rel="noopener">teplezh.store</a></p>
+        <div class="grid">
+          <div>
+            <h3>Задача</h3>
+            <ul><li>Магазин прикрас ручної роботи: каталог, фільтри, кошик, UA/EN.</li></ul>
+          </div>
+          <div>
+            <h3>Як вела проєкт</h3>
+            <ul>
+              <li>Від прототипу до запуску за 3 тижні.</li>
+              <li>18 змін через запити на злиття з автоматичним деплоєм превʼю на кожну.</li>
+              <li>Підготувала умови оферти, зокрема право скасувати замовлення з помилковою ціною чи залишком.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="result">
+          <h3>Результат</h3>
+          <ul><li>магазин запущено</li><li>3 тижні</li></ul>
+        </div>
+      </article>
+
+      <div class="cta">
+        <p>Шукаю роль project manager або delivery manager у команді: remote, full-time або part-time.</p>
+        <a class="btn" href="https://t.me/khami_val" rel="noopener">Написати в Telegram</a>
+      </div>
+    </section>
+
+    <!-- ============ ENGLISH ============ -->
+    <section data-lang="en">
+      <h1>PM case studies</h1>
+      <p class="lead">Valeriia Khamidullina, project manager. I build processes that keep working without manual control: from a production department built from zero to website launches with AI agents and automated QA.</p>
+      <div class="stats">
+        <div><b>0 → 7+</b><span>people in the department in 10 months</span></div>
+        <div><b>×3.3</b><span>output: ~300 → ~1,000 tasks per month</span></div>
+        <div><b>2</b><span>websites launched in 2026: in 8 and in 3 weeks</span></div>
+      </div>
+
+      <article>
+        <span class="num">01</span>
+        <h2>A production department from zero</h2>
+        <p class="meta">AdMatrix · Creative Lead · Apr 2025 – Jan 2026</p>
+        <div class="grid">
+          <div>
+            <h3>Challenge</h3>
+            <ul><li>The owner needed in-house creative production for media buying. There was no department: at the start it was just me.</li></ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Hired and built a team of 7+ specialists and set up the task flow.</li>
+              <li>One-month onboarding: a hire with no skills reached junior–middle level.</li>
+              <li>Rotating pair mentoring: a middle/senior leads a junior for a month, then pairs rotate and both give feedback.</li>
+              <li>Co-built the evaluation system: average delivery time and output per person and per team.</li>
+              <li>After Effects templates and CSV for versions and localisation into 10+ languages.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="result">
+          <h3>Result</h3>
+          <ul><li>~300 → ~1,000 tasks per month</li><li>7+ people</li><li>0 people left in 10 months</li><li>processes handed to the new Head without disruption</li></ul>
+        </div>
+      </article>
+
+      <article>
+        <span class="num">02</span>
+        <h2>B2B site for a manufacturer: Grantek</h2>
+        <p class="meta">Website Project Lead · 22 Oct – 14 Dec 2026, 8 weeks · <a href="https://grantek.ua/" rel="noopener">grantek.ua</a></p>
+        <div class="grid">
+          <div>
+            <h3>Challenge</h3>
+            <ul><li>Redesign for a manufacturer with 2 factories: catalogue, industries, quote request, UA/EN, on the client's WordPress.</li></ul>
+          </div>
+          <div>
+            <h3>How I ran it</h3>
+            <ul>
+              <li>A 7-phase plan with a sign-off at every gate: deal, discovery, content, design, build, launch, growth.</li>
+              <li>Competitor and customer research before design, 42 questions to the client, one source of truth for all data.</li>
+              <li>A prototype on 20 real products from the owner's files instead of placeholders.</li>
+              <li>28 changes through separate pull requests, each with a preview and checks before production.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="split">
+          <div><h3>What I did</h3><ul><li>Scope, plan and dates</li><li>Client communication and decisions</li><li>Sign-off of every phase</li><li>Final check and launch</li></ul></div>
+          <div><h3>What AI agents did</h3><ul><li>Drafts of code, copy and SEO</li><li>Automated tests</li><li>Checks against the project rules</li></ul></div>
+        </div>
+        <div class="result">
+          <h3>Result</h3>
+          <ul><li>site launched</li><li>catalogue, UA/EN, quote request</li><li>8 weeks from start to launch</li></ul>
+        </div>
+      </article>
+
+      <article>
+        <span class="num">03</span>
+        <h2>Online store: TEPLEZH</h2>
+        <p class="meta">Website Project Lead · 8–28 Nov 2026, 3 weeks · <a href="https://www.teplezh.store/uk" rel="noopener">teplezh.store</a></p>
+        <div class="grid">
+          <div>
+            <h3>Challenge</h3>
+            <ul><li>A store for handmade jewellery: catalogue, filters, cart, UA/EN.</li></ul>
+          </div>
+          <div>
+            <h3>How I ran it</h3>
+            <ul>
+              <li>From prototype to launch in 3 weeks.</li>
+              <li>18 changes through pull requests, each with an automatic preview deploy.</li>
+              <li>Prepared the store terms, including the right to cancel orders placed at a wrong price or stock.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="result">
+          <h3>Result</h3>
+          <ul><li>store launched</li><li>3 weeks</li></ul>
+        </div>
+      </article>
+
+      <div class="cta">
+        <p>Looking for a project manager or delivery manager role in a team: remote, full-time or part-time.</p>
+        <a class="btn" href="https://t.me/khami_val" rel="noopener">Message me on Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 khami.studio · <a href="/">khami.studio</a></footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement
+    var titles = { uk: 'Кейси проєктного менеджменту — Валерія Хамідулліна · khami.studio', en: 'PM case studies — Valeriia Khamidullina · khami.studio' }
+    function set(l) {
+      root.lang = l
+      document.title = titles[l]
+      document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)) })
+    }
+    var q = new URLSearchParams(location.search).get('lang')
+    set(q === 'en' || location.hash === '#en' ? 'en' : 'uk')
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () { set(b.dataset.set) })
+    })
+  })()
+</script>
+</body>
+</html>

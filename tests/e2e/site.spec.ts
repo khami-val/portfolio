@@ -125,3 +125,15 @@ test('deep link to #process skips the intro and shows the section in English', a
   await expect(sec.getByText('Claude Code', { exact: true })).toBeVisible()
   await expect(sec.locator('a[href^="https://t.me/khami_val"]')).toHaveCount(1)
 })
+
+test('PM cases page opens in Ukrainian and switches to English', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/cases/')
+  await expect(page.getByRole('heading', { level: 1, name: 'Кейси PM' })).toBeVisible()
+  await expect(page.locator('article:visible')).toHaveCount(3)
+  await page.getByRole('button', { name: 'EN' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'PM case studies' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  expect(errors).toEqual([])
+})
