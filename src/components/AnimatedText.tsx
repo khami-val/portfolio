@@ -17,6 +17,8 @@ function Char({ ch, progress, range }: { ch: string; progress: MotionValue<numbe
 export default function AnimatedText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
   const ref = useRef<HTMLParagraphElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.2'] })
+  // build-time HTML (no window): plain text, so crawlers read words, not split letters
+  if (typeof window === 'undefined') return <p className={className} style={style}>{text}</p>
   const words = text.split(' ')
   const total = text.length
   let i = 0

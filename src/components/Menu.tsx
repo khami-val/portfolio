@@ -52,7 +52,7 @@ export default function Menu({ links }: { links: MenuLink[] }) {
     <>
       <Burger open={false} onClick={() => setOpen(true)} />
 
-      {createPortal(
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {open && (
           <motion.div

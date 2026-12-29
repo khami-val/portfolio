@@ -273,9 +273,13 @@
       document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)) })
     }
     var q = new URLSearchParams(location.search).get('lang')
-    set(q === 'en' || location.hash === '#en' ? 'en' : 'uk')
+    set(q === 'en' || location.hash === '#en' || /^\/en\//.test(location.pathname) ? 'en' : 'uk')
     document.querySelectorAll('.langs button').forEach(function (b) {
-      b.addEventListener('click', function () { set(b.dataset.set) })
+      b.addEventListener('click', function () {
+        set(b.dataset.set)
+        // each language has its own address: /cases/ and /en/cases/
+        try { history.replaceState(null, '', b.dataset.set === 'en' ? '/en/cases/' : '/cases/') } catch (e) { /* file:// */ }
+      })
     })
   })()
 </script>

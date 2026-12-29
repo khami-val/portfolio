@@ -12,6 +12,8 @@ export default function RevealHeading({ text, as = 'h2', className = '', style }
   // the chrome gradient is painted per letter, so transformed letters keep it
   const gradient = className.includes('hero-heading')
   const cls = className.replace('hero-heading', '').trim()
+  // build-time HTML (no window): plain text, so crawlers read words, not split letters
+  if (typeof window === 'undefined') { const Tag = as; return <Tag className={className} style={style}>{text}</Tag> }
   return (
     <Comp
       className={cls}
