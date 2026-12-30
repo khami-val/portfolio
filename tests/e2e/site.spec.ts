@@ -217,3 +217,9 @@ test('video and motion design are not offered anywhere for now', async ({ page }
     expect(text).not.toMatch(/відео|video/i)
   }
 })
+
+test('Google Search Console verification file is served from the site root', async ({ page }) => {
+  const res = await page.request.get('/googlea8fd17c90565442e.html')
+  expect(res.status()).toBe(200)
+  expect(await res.text()).toBe('google-site-verification: googlea8fd17c90565442e.html')
+})
