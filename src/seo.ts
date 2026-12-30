@@ -158,7 +158,7 @@ export function llmsTxt() {
 
 > ${en.meta.description} Studio of ${PERSON.en} (khami_val). Works online with businesses across Ukraine, in Ukrainian and English.
 
-> ${uk.meta.description} Студія ${PERSON.uk} (khami_val). Працює онлайн з бізнесами по всій Україні, українською та англійською.
+> ${uk.meta.description} Студія Валерії Хамідулліної (khami_val). Працює онлайн з бізнесами по всій Україні, українською та англійською.
 
 ## Pages
 - [Home, Ukrainian](${SITE}/): services, projects, process, FAQ, brief, contacts
