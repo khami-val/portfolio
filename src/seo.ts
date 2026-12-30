@@ -1,12 +1,12 @@
 /* Build-time SEO + GEO: head tags, JSON-LD, sitemap and llms.txt, all generated from the site's own copy (i18n + data). */
 import { DICT, HOME, LANGS, type Lang } from './i18n'
 import { processSteps, projects, services } from './data'
+import { INSTAGRAM, INSTAGRAM_ACTIVE } from './components/Buttons'
 
 export const SITE = 'https://www.khami.studio'
-const INSTAGRAM = 'https://www.instagram.com/khami_val/'
 const TELEGRAM = 'https://t.me/khami_val'
 const EMAIL = 'khamidullinavaleriia@gmail.com'
-const SAME_AS = [INSTAGRAM, TELEGRAM]
+const SAME_AS = INSTAGRAM_ACTIVE ? [INSTAGRAM, TELEGRAM] : [TELEGRAM]
 
 const PERSON: Record<Lang, string> = { uk: 'Валерія Хамідулліна', en: 'Valeriia Khamidullina' }
 const LOCALE: Record<Lang, string> = { uk: 'uk_UA', en: 'en_US' }
@@ -168,8 +168,7 @@ export function llmsTxt() {
 
 ## Contacts
 - Telegram: [@khami_val](${TELEGRAM})
-- Instagram: [@khami_val](${INSTAGRAM})
-- Email: ${EMAIL}
+${INSTAGRAM_ACTIVE ? `- Instagram: [@khami_val](${INSTAGRAM})\n` : ''}- Email: ${EMAIL}
 
 # English
 

@@ -33,7 +33,7 @@ describe('Brief form', () => {
 
   it('chips toggle aria-checked', async () => {
     render(<Brief />)
-    const chip = screen.getByRole('checkbox', { name: 'Рекламне відео' })
+    const chip = screen.getByRole('checkbox', { name: 'Під ключ' })
     expect(chip).toHaveAttribute('aria-checked', 'false')
     await userEvent.click(chip)
     expect(chip).toHaveAttribute('aria-checked', 'true')

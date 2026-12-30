@@ -2,12 +2,12 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Instagram, Send } from 'lucide-react'
-import { TELEGRAM } from './Buttons'
+import { INSTAGRAM, INSTAGRAM_ACTIVE, TELEGRAM } from './Buttons'
 import { LangSwitch, useLang } from '../i18n'
 
 const SOCIALS = [
   { icon: Send, label: 'Telegram', href: TELEGRAM },
-  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/khami_val/' },
+  ...(INSTAGRAM_ACTIVE ? [{ icon: Instagram, label: 'Instagram', href: INSTAGRAM }] : []),
 ]
 
 const EASE = [0.76, 0, 0.24, 1] as const

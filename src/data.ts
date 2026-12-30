@@ -45,7 +45,7 @@ export const services: { name: L; desc: L }[] = [
   },
   {
     name: { uk: 'ШІ-рішення під ключ', en: 'Turnkey AI package' },
-    desc: { uk: 'Асистент, лендинг і 3 рекламні відео як одна система. Плюс щомісячний звіт: скільки звернень прийшло вночі й скільки з них записалося.', en: 'Assistant, landing page and 3 video ads working as one system. Plus a monthly report: how many enquiries came in at night and how many of them booked.' },
+    desc: { uk: 'Асистент і лендинг як одна система. Плюс щомісячний звіт: скільки звернень прийшло вночі й скільки з них записалося.', en: 'Assistant and landing page working as one system. Plus a monthly report: how many enquiries came in at night and how many of them booked.' },
   },
   {
     name: { uk: 'Сайти й лендинги', en: 'Websites and landing pages' },
@@ -89,8 +89,8 @@ export const projects: { name: string; category: L; desc: L; href: string; domai
 
 export const plans = [
   { tag: 'Старт', name: 'ШІ-адміністратор 24/7', price: '15 000', unit: 'грн', items: ['Instagram, Telegram або Viber', 'Навчання на вашому прайсі та FAQ', 'Передача складних питань адміну', '30 днів донавчання'] },
-  { tag: 'Рекомендую', name: 'Під ключ', price: '30 000', unit: 'грн', items: ['ШІ-адміністратор у всіх каналах', 'Лендинг із записом і аналітикою', '3 рекламні відео 9:16', 'Звіт: звернення поза робочим часом'], hot: true },
-  { tag: 'Після запуску', name: 'Супровід', price: '4 500', unit: 'грн / міс', items: ['Оновлення прайсу й відповідей', '1 нове відео щомісяця', 'Щомісячний звіт', 'Правки сайту'] },
+  { tag: 'Рекомендую', name: 'Під ключ', price: '30 000', unit: 'грн', items: ['ШІ-адміністратор у всіх каналах', 'Лендинг із записом і аналітикою', 'Звіт: звернення поза робочим часом'], hot: true },
+  { tag: 'Після запуску', name: 'Супровід', price: '4 500', unit: 'грн / міс', items: ['Оновлення прайсу й відповідей', 'Щомісячний звіт', 'Правки сайту'] },
 ]
 
 /* "How I build": the same four steps on every site */

@@ -36,3 +36,7 @@ export function LiveProjectButton({ href, label }: { href: string; label?: strin
     </a>
   )
 }
+
+/** Instagram @khami_val is hidden everywhere (contacts, menu, JSON-LD, llms.txt) until the account is active: flip to true to bring it back. */
+export const INSTAGRAM_ACTIVE = false
+export const INSTAGRAM = 'https://www.instagram.com/khami_val/'

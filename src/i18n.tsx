@@ -9,9 +9,9 @@ const KEY = 'khami-lang'
 
 const uk = {
   meta: {
-    title: 'khami.studio — сайти, ШІ-адміністратор та відео для бізнесу',
-    description: 'Створю для Вашого бізнесу сайт, ШІ-адміністратора та рекламне відео. ШІ-адміністратор записує клієнтів 24/7, навіть о 21:04. Запуск за 14 робочих днів.',
-    ogDescription: 'Сайти, ШІ-адміністратор та відео, які приводять клієнтів.',
+    title: 'khami.studio — сайти та ШІ-адміністратор для бізнесу',
+    description: 'Створю для Вашого бізнесу сайт і ШІ-адміністратора. ШІ-адміністратор записує клієнтів 24/7, навіть о 21:04. Запуск за 14 робочих днів.',
+    ogDescription: 'Сайти й ШІ-адміністратор, які приводять клієнтів.',
   },
   langSwitch: 'Мова сайту',
   loader: { label: 'Завантаження', skip: 'Натисніть, щоб пропустити' },
@@ -20,7 +20,7 @@ const uk = {
   status: { open: 'Беру нові проєкти', online: 'Працюю онлайн' },
   hero: {
     hi: 'Привіт, я Лера',
-    tagline: ['Створю для Вашого бізнесу', 'сайт, ШІ-адміністратора та відео,', 'які приводять клієнтів'] as [string, string, string],
+    tagline: ['Створю для Вашого бізнесу', 'сайт і ШІ-адміністратора,', 'які приводять клієнтів'] as [string, string, string],
     cta: 'Почати проєкт',
     avatarAlt: 'Валерія, засновниця khami.studio',
   },
@@ -53,7 +53,7 @@ const uk = {
   brief: {
     heading: 'Бриф',
     intro: 'Розкажіть про бізнес за 1 хвилину. Відповім протягом 15 хвилин з ідеями та орієнтовною ціною.',
-    needs: ['Сайт', 'ШІ-адміністратор', 'Рекламне відео', 'Під ключ'],
+    needs: ['Сайт', 'ШІ-адміністратор', 'Під ключ'],
     name: "Ваше ім'я",
     contact: 'Telegram або телефон',
     business: 'Бізнес і місто, напр. салон краси, Київ',
@@ -81,9 +81,9 @@ export type Dict = typeof uk
 
 const en: Dict = {
   meta: {
-    title: 'khami.studio — websites, AI receptionist and video for business',
-    description: 'I build websites, AI receptionists and video ads for your business. The AI receptionist books clients 24/7, even at 9:04 pm. Launch in 14 business days.',
-    ogDescription: 'Websites, an AI receptionist and video that bring in clients.',
+    title: 'khami.studio — websites and AI receptionist for business',
+    description: 'I build websites and AI receptionists for your business. The AI receptionist books clients 24/7, even at 9:04 pm. Launch in 14 business days.',
+    ogDescription: 'Websites and an AI receptionist that bring in clients.',
   },
   langSwitch: 'Site language',
   loader: { label: 'Loading', skip: 'Click to skip' },
@@ -92,7 +92,7 @@ const en: Dict = {
   status: { open: 'Taking new projects', online: 'Working remotely' },
   hero: {
     hi: "Hi, I'm Lera",
-    tagline: ["I'll build your business", 'a website, an AI receptionist and video', 'that bring in clients'],
+    tagline: ["I'll build your business", 'a website and an AI receptionist', 'that bring in clients'],
     cta: 'Start a project',
     avatarAlt: 'Valeriia, founder of khami.studio',
   },
@@ -125,7 +125,7 @@ const en: Dict = {
   brief: {
     heading: 'Brief',
     intro: "Tell me about your business in 1 minute. I'll reply within 15 minutes with ideas and a ballpark price.",
-    needs: ['Website', 'AI receptionist', 'Video ad', 'Turnkey'],
+    needs: ['Website', 'AI receptionist', 'Turnkey'],
     name: 'Your name',
     contact: 'Telegram or phone',
     business: 'Business and city, e.g. beauty salon, Kyiv',

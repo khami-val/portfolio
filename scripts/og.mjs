@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const img = (f) => `data:image/webp;base64,${readFileSync(resolve(root, 'src/assets', f)).toString('base64')}`
 const copy = {
-  uk: { hi: 'Привіт, я Лера', line: 'Сайти, ШІ-адміністратор та відео, які приводять клієнтів', note: 'Онлайн · вся Україна' },
-  en: { hi: "Hi, I'm Lera", line: 'Websites, an AI receptionist and video that bring in clients', note: 'Online · across Ukraine' },
+  uk: { hi: 'Привіт, я Лера', line: 'Сайти й ШІ-адміністратор, які приводять клієнтів', note: 'Онлайн · вся Україна' },
+  en: { hi: "Hi, I'm Lera", line: 'Websites and an AI receptionist that bring in clients', note: 'Online · across Ukraine' },
 }
 const page = (c) => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;800;900&family=Montserrat:wght@300;600;800;900&display=swap" rel="stylesheet">

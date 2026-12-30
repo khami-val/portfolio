@@ -122,7 +122,7 @@ test('/en/ opens the English version, old ?lang=en links move there', async ({ p
   await skipIntro(page)
   await page.goto('/en/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText("Hi, I'm Lera")
-  await expect(page).toHaveTitle(/websites, AI receptionist/)
+  await expect(page).toHaveTitle(/websites and AI receptionist/)
   await page.goto('/?lang=en#process')
   await expect(page).toHaveURL(/\/en\/#process$/)
 })
@@ -198,4 +198,22 @@ test.describe('SEO and GEO', () => {
     expect(llms).toContain('t.me/khami_val')
     for (const og of ['/og-uk.png', '/og-en.png']) expect((await page.request.get(og)).headers()['content-type']).toContain('image/png')
   })
+})
+
+test('Instagram stays hidden until the account is active', async ({ page }) => {
+  await skipIntro(page)
+  for (const path of ['/', '/en/']) {
+    await page.goto(path)
+    await expect(page.locator('a[href*="instagram.com"]')).toHaveCount(0)
+    const html = await (await page.request.get(path)).text()
+    expect(html).not.toContain('instagram.com/khami_val')
+  }
+  expect(await (await page.request.get('/llms.txt')).text()).not.toContain('instagram.com')
+})
+
+test('video and motion design are not offered anywhere for now', async ({ page }) => {
+  for (const path of ['/', '/en/', '/llms.txt', '/sitemap.xml']) {
+    const text = await (await page.request.get(path)).text()
+    expect(text).not.toMatch(/відео|video/i)
+  }
 })

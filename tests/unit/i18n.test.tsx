@@ -40,7 +40,7 @@ describe('i18n', () => {
     await userEvent.click(screen.getAllByRole('button', { name: 'EN' })[0])
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Hi, I'm Lera")
     expect(document.documentElement.lang).toBe('en')
-    expect(document.title).toMatch(/websites, AI receptionist/)
+    expect(document.title).toMatch(/websites and AI receptionist/)
     expect(localStorage.getItem('khami-lang')).toBe('en')
     expect(location.pathname).toBe('/en/')
     expect(screen.getByRole('button', { name: 'Send brief' })).toBeInTheDocument()
