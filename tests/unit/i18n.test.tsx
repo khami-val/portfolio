@@ -17,7 +17,7 @@ describe('i18n', () => {
     expect(sameShape(DICT.uk, DICT.en)).toEqual([])
   })
 
-  it('defaults to Ukrainian, honours ?lang=en and the saved choice', () => {
+  it('defaults to Ukrainian, honours /en/, ?lang=en and the saved choice', () => {
     localStorage.clear()
     expect(initialLang()).toBe('uk')
     localStorage.setItem('khami-lang', 'en')
@@ -26,8 +26,10 @@ describe('i18n', () => {
     expect(initialLang()).toBe('uk')
     history.replaceState(null, '', '/?lang=en')
     expect(initialLang()).toBe('en')
-    history.replaceState(null, '', '/')
     localStorage.clear()
+    history.replaceState(null, '', '/en/')
+    expect(initialLang()).toBe('en')
+    history.replaceState(null, '', '/')
   })
 
   it('switching to EN translates the page, sets <html lang> and is remembered', async () => {
@@ -38,13 +40,13 @@ describe('i18n', () => {
     await userEvent.click(screen.getAllByRole('button', { name: 'EN' })[0])
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Hi, I'm Lera")
     expect(document.documentElement.lang).toBe('en')
-    expect(document.title).toMatch(/websites, AI receptionist/)
+    expect(document.title).toMatch(/websites and AI receptionist/)
     expect(localStorage.getItem('khami-lang')).toBe('en')
-    expect(location.search).toBe('?lang=en')
+    expect(location.pathname).toBe('/en/')
     expect(screen.getByRole('button', { name: 'Send brief' })).toBeInTheDocument()
     await userEvent.click(screen.getAllByRole('button', { name: 'UA' })[0])
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Привіт, я Лера')
-    expect(location.search).toBe('')
+    expect(location.pathname).toBe('/')
     localStorage.clear()
   })
 

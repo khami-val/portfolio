@@ -1,12 +1,12 @@
 import { Send, Instagram, Mail } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import RevealHeading from '../components/RevealHeading'
-import { ContactButton, TELEGRAM } from '../components/Buttons'
+import { ContactButton, INSTAGRAM, INSTAGRAM_ACTIVE, TELEGRAM } from '../components/Buttons'
 import { useLang } from '../i18n'
 
 const channels = [
   { icon: Send, label: 'Telegram', value: '@khami_val', href: TELEGRAM },
-  { icon: Instagram, label: 'Instagram', value: '@khami_val', href: 'https://www.instagram.com/khami_val/' },
+  ...(INSTAGRAM_ACTIVE ? [{ icon: Instagram, label: 'Instagram', value: '@khami_val', href: INSTAGRAM }] : []),
   { icon: Mail, label: 'Email', value: 'khamidullinavaleriia@gmail.com', href: 'mailto:khamidullinavaleriia@gmail.com' },
 ]
 

@@ -5,6 +5,7 @@ import About from './sections/About'
 import Services from './sections/Services'
 import Projects from './sections/Projects'
 import Process from './sections/Process'
+import Faq from './sections/Faq'
 import Brief from './sections/Brief'
 import Contact from './sections/Contact'
 import { LangProvider } from './i18n'
@@ -30,17 +31,23 @@ export default function App() {
     <LangProvider>
       {intro && <Preloader onDone={done} />}
       {/* sections mount after the intro so their entrance animations are seen */}
-      {!intro && (
-        <main className="bg-white" style={{ overflowX: 'clip' }}>
-          <Hero />
-          <About />
-          <Services />
-          <Projects />
-          <Process />
-          <Brief />
-          <Contact />
-        </main>
-      )}
+      {!intro && <Site />}
     </LangProvider>
+  )
+}
+
+/** The page itself, without the intro. Also rendered to static HTML at build time (src/entry-server.tsx). */
+export function Site() {
+  return (
+    <main className="bg-white" style={{ overflowX: 'clip' }}>
+      <Hero />
+      <About />
+      <Services />
+      <Projects />
+      <Process />
+      <Faq />
+      <Brief />
+      <Contact />
+    </main>
   )
 }

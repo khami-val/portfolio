@@ -80,7 +80,7 @@ export default function HeroV5() {
           className="max-w-[640px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] md:max-w-[300px] lg:max-w-[360px]"
           style={{ fontSize: 'clamp(1rem, 1.9vw, 1.6rem)' }}
         >
-          Створю ШІ-рішення для вашого бізнесу: сайти, ШІ-адміністратори та відео, які приводять клієнтів
+          Створю ШІ-рішення для вашого бізнесу: сайти й ШІ-адміністратори, які приводять клієнтів
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
           <ContactButton />

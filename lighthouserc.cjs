@@ -3,6 +3,8 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './dist',
+      // real pages only: the Search Console verification file is plain text and has nothing to audit
+      url: ['http://localhost/index.html', 'http://localhost/en/index.html', 'http://localhost/cases/index.html', 'http://localhost/en/cases/index.html'],
       numberOfRuns: 3,
       settings: { chromeFlags: '--no-sandbox --headless=new' },
     },
